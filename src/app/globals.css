@@ -1,4 +1,4 @@
-@import "tailwindcss";
+/* @import "tailwindcss";
 
 :root {
   --background: #ffffff;
@@ -23,4 +23,308 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+} */
+
+/* ─────────────────────────────────────────────
+   globals.css  —  base styles & CSS variables
+   ───────────────────────────────────────────── */
+
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Variables (dark mode defaults) ───── */
+:root {
+  /* Backgrounds */
+  --bg: #080b12;
+  --surface: #0d1220;
+  --surface2: #111827;
+  --surface3: #141e30;
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.07);
+  --border-hover: rgba(255, 255, 255, 0.15);
+  --border-focus: rgba(108, 140, 255, 0.5);
+
+  /* Text */
+  --text: #e8eaf6;
+  --text-muted: #6b7280;
+  --text-subtle: #374151;
+
+  /* Accents */
+  --accent: #6c8cff;
+  --accent-hover: #8aa3ff;
+  --accent-dim: rgba(108, 140, 255, 0.15);
+
+  --coral: #ff6584;
+  --coral-dim: rgba(255, 101, 132, 0.15);
+
+  --emerald: #00e5a0;
+  --emerald-dim: rgba(0, 229, 160, 0.15);
+
+  --amber: #ffb547;
+  --amber-dim: rgba(255, 181, 71, 0.15);
+
+  /* Navbar height — used for sticky offset calcs */
+  --navbar-height: 4rem;
+}
+
+.light {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface2: #f1f5f9;
+  --surface3: #e2e8f0;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(0, 0, 0, 0.16);
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+}
+
+/* ── Base resets ───────────────────────────── */
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    @apply box-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    @apply transition-colors duration-300;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(108, 140, 255, 0.3);
+    @apply rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(108, 140, 255, 0.5);
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(108, 140, 255, 0.3);
+    color: var(--text);
+  }
+
+  /* Focus visible */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Headings default to display font */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Syne', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Images */
+  img,
+  video {
+    @apply max-w-full;
+  }
+
+  /* Links */
+  a {
+    @apply transition-colors duration-200;
+  }
+}
+
+/* ── Utility classes ───────────────────────── */
+@layer utilities {
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--coral) 50%, var(--emerald) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-blue {
+    background: linear-gradient(135deg, var(--accent), #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glass effect */
+  .glass {
+    background: rgba(13, 18, 32, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--border);
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Noise overlay */
+  .noise::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--tw-gradient-stops);
+    opacity: 0.04;
+    pointer-events: none;
+  }
+
+  /* Shimmer skeleton */
+  .skeleton {
+    background: linear-gradient(90deg,
+        var(--surface) 25%,
+        var(--surface2) 50%,
+        var(--surface) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  /* Card hover */
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    border-color: var(--border-hover);
+  }
+
+  /* Hide scrollbar but keep scroll */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ── Blog content styles (TipTap output) ───── */
+@layer components {
+  .prose-blog {
+    @apply text-base leading-relaxed;
+    color: var(--text);
+  }
+
+  .prose-blog h2 {
+    @apply text-2xl font-bold mt-10 mb-4;
+    font-family: 'Syne', sans-serif;
+    color: var(--text);
+  }
+
+  .prose-blog h3 {
+    @apply text-xl font-semibold mt-8 mb-3;
+    font-family: 'Syne', sans-serif;
+    color: var(--text);
+  }
+
+  .prose-blog p {
+    @apply mb-5 leading-[1.85];
+    color: rgba(232, 234, 246, 0.9);
+  }
+
+  .prose-blog ul,
+  .prose-blog ol {
+    @apply my-5 pl-6 space-y-2;
+  }
+
+  .prose-blog ul {
+    @apply list-disc;
+  }
+
+  .prose-blog ol {
+    @apply list-decimal;
+  }
+
+  .prose-blog li {
+    color: rgba(232, 234, 246, 0.85);
+  }
+
+  .prose-blog code {
+    @apply text-sm px-1.5 py-0.5 rounded-md;
+    background: rgba(108, 140, 255, 0.1);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .prose-blog pre {
+    @apply my-6 p-5 rounded-2xl text-sm overflow-x-auto;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+  }
+
+  .prose-blog pre code {
+    @apply bg-transparent p-0 text-[#a0aec0];
+  }
+
+  .prose-blog blockquote {
+    @apply my-6 pl-5 py-1 italic;
+    border-left: 3px solid var(--accent);
+    color: var(--text-muted);
+  }
+
+  .prose-blog a {
+    color: var(--accent);
+    @apply underline underline-offset-2;
+  }
+
+  .prose-blog a:hover {
+    color: var(--accent-hover);
+  }
+
+  .prose-blog strong {
+    @apply font-semibold;
+    color: var(--text);
+  }
+
+  .prose-blog hr {
+    @apply my-10;
+    border-color: var(--border);
+  }
+
+  .prose-blog img {
+    @apply my-8 rounded-2xl w-full;
+  }
 }
